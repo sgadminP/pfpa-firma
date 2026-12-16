@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}PFPA-FIRMA{% endblock %}</title>
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body class="{% block clase_body %}{% endblock %}">
+{% block cuerpo %}
+  <header class="barra">
+    <div class="barra-marca">
+      <img src="{{ url_for('static', filename='img/logo-profepa-blanco.png') }}" alt="PROFEPA" class="barra-logo">
+      <span class="barra-sep" aria-hidden="true"></span>
+      <span class="barra-app">PFPA-FIRMA<small>Dirección de Desarrollo Tecnológico</small></span>
+    </div>
+    {% if usuario %}
+    <form method="post" action="{{ url_for('web.salir') }}" class="barra-sesion">
+      <span class="barra-usuario"><strong>{{ usuario.nombre }}</strong></span>
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <button type="submit" class="boton-contorno">Cerrar sesión</button>
+    </form>
+    {% endif %}
+  </header>
+  <div class="franja" aria-hidden="true"></div>
+  <div class="marco">
+    {% if usuario %}
+    {% set actual = request.endpoint %}
+    <nav class="menu" aria-label="Menú principal">
+      {% if 'DDT' in mis_grupos %}
+      <a href="{{ url_for('web.inicio') }}" {% if actual == 'web.inicio' %}aria-current="page"{% endif %}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg>
+        <span>Constancia de la DDT (PDF)</span>
+      </a>
+      {% endif %}
+      <a href="{{ url_for('web.documentos') }}" {% if actual in ('web.documentos', 'web.solicitud_detalle') %}aria-current="page"{% endif %}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span>Mis documentos sellados</span>
+      </a>
+      <a href="{{ url_for('web.formatos') }}" {% if actual in ('web.formatos', 'web.solicitud_nueva', 'web.solicitud_editar') %}aria-current="page"{% endif %}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l4 4v14H4V3z"/><path d="M8 11h8M8 15h8M8 7h4"/></svg>
+        <span>Formatos de solicitud de servicios tecnológicos</span>
+      </a>
+      <a href="{{ url_for('web.validar') }}" {% if actual in ('web.validar', 'web.validar_confirmar') %}aria-current="page"{% endif %}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>Validar solicitud</span>
+      </a>
+      <a href="{{ url_for('web.ayuda') }}" {% if actual == 'web.ayuda' %}aria-current="page"{% endif %}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>
+        <span>Ayuda</span>
+      </a>
+    </nav>
+    {% endif %}
+    <main class="contenido">
+      {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% for categoria, mensaje in mensajes %}
+          <div class="mensaje {{ categoria }}" role="status">{{ mensaje }}</div>
+        {% endfor %}
+      {% endwith %}
+      {% block contenido %}{% endblock %}
+    </main>
+  </div>
+  <footer class="pie">
+    <span>PFPA-FIRMA v{{ version }} · Dirección de Desarrollo Tecnológico · PROFEPA</span>
+    <span>Los sellos digitales no constituyen firma electrónica avanzada.</span>
+  </footer>
+{% endblock %}
+</body>
+</html>

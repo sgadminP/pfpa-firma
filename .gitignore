@@ -1,0 +1,61 @@
+# Entorno virtual
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Variables de entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Flask
+instance/
+
+# Bases de datos locales
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+logs/
+
+# Archivos temporales
+*.tmp
+*.temp
+*.swp
+*~
+
+# IDE / editores
+.vscode/
+.idea/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Cobertura y testing
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Distribución / empaquetado
+build/
+dist/
+*.egg-info/
+
+# Certificados y claves privadas
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Documentos de trabajo potencialmente sensibles
+*.pdf
+
+# Excepción: PDFs de prueba sin datos reales
+!tests/muestras/*.pdf

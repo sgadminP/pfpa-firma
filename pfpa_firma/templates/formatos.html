@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block titulo %}Formatos de solicitud · PFPA-FIRMA{% endblock %}
+{% block contenido %}
+<section class="tarjeta">
+  <h1>Formatos de solicitud de servicios tecnológicos</h1>
+  <p class="ayuda">Los formatos disponibles en línea se llenan y sellan aquí mismo, sin Word ni PDF.</p>
+  {% if en_linea %}
+  <ul class="formatos">
+    {% for f in en_linea %}
+    <li class="formato">
+      <svg class="formato-icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l4 4v14H4V3z"/><path d="M8 11h8M8 15h8M8 7h4"/></svg>
+      <div class="formato-datos">
+        <h2>{{ f.titulo }} <small>{{ f.codigo }} · v{{ f.version }}</small></h2>
+        <p>{{ f.descripcion }}</p>
+      </div>
+      <a href="{{ url_for('web.solicitud_nueva', codigo=f.codigo) }}" class="boton-guinda">Llenar en línea</a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% if formatos %}
+  <h2 class="subtitulo">Otros formatos (descargar y sellar en PDF)</h2>
+  <ul class="formatos">
+    {% for f in formatos %}
+    <li class="formato">
+      <svg class="formato-icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l4 4v14H4V3z"/><path d="M8 11h8M8 15h8M8 7h4"/></svg>
+      <div class="formato-datos">
+        <h2>{{ f.nombre }}{% if f.codigo %} <small>{{ f.codigo }}</small>{% endif %}</h2>
+        {% if f.descripcion %}<p>{{ f.descripcion }}</p>{% endif %}
+      </div>
+      {% if f.archivo %}
+        <a href="{{ url_for('static', filename='formatos/' ~ f.archivo) }}" class="boton-contorno-verde" download>Descargar</a>
+      {% else %}
+        <span class="formato-pendiente">Disponible próximamente</span>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</section>
+{% endblock %}

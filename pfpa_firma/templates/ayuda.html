@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block titulo %}Ayuda · PFPA-FIRMA{% endblock %}
+{% block contenido %}
+<section class="tarjeta ayuda-texto">
+  <h1>Ayuda</h1>
+
+  <details open>
+    <summary>¿Cómo lleno una solicitud?</summary>
+    <p>En <a href="{{ url_for('web.formatos') }}">Formatos de solicitud</a> elija el formato y oprima <strong>Llenar en línea</strong>. Puede guardar un borrador y continuar después. Al oprimir <strong>Guardar y sellar</strong> usted da el primer sello como solicitante, se asigna el folio y se genera el PDF; desde ese momento ya no puede modificarse.</p>
+  </details>
+
+  <details>
+    <summary>¿Quién más sella mi solicitud y en qué orden?</summary>
+    <p>Cada formato muestra su <strong>Ruta de sellos</strong>: quién sella, en qué orden y con qué carácter (solicita, valida, enterado, entrega). Hay dos tipos de sellos posteriores:</p>
+    <ul>
+      <li><strong>De una persona del formato</strong> (el designado, el usuario que retira bienes, el encargado regional): la reconoce el correo que usted capturó. Escríbalo exactamente como el de su cuenta institucional.</li>
+      <li><strong>De un área</strong> (mesa de servicio, Recursos Materiales, titular o jefes de departamento de la DDT): puede sellar cualquier integrante autorizado de esa área.</li>
+    </ul>
+    <p>En <a href="{{ url_for('web.documentos') }}">Mis documentos sellados</a>, al abrir el folio, verá qué sellos faltan y quién los da.</p>
+  </details>
+
+  <details>
+    <summary>¿Cómo sello una solicitud que me enviaron?</summary>
+    <p>Entre a <a href="{{ url_for('web.validar') }}">Validar solicitud</a>, cargue el PDF tal como lo recibió, revise el documento y oprima <strong>Validar</strong>. El sistema reconoce qué sello le corresponde. Si aún no es su turno, le dirá qué sellos faltan antes del suyo. Después descargue el PDF actualizado y envíelo a quien siga.</p>
+  </details>
+
+  <details>
+    <summary>¿Por qué se rechazó el PDF que cargué?</summary>
+    <ul>
+      <li><strong>Fue modificado después de descargarse.</strong> Abrirlo y volverlo a guardar, imprimirlo a PDF o editarlo cambia el archivo. Cargue el PDF exactamente como lo recibió.</li>
+      <li><strong>No es la versión más reciente.</strong> Alguien ya agregó otro sello; pida el PDF actualizado.</li>
+      <li><strong>Su usuario no corresponde a ningún sello pendiente,</strong> o aún no es su turno en la ruta de sellos.</li>
+      <li><strong>Usted ya selló esa solicitud.</strong> Una persona sella una sola vez cada solicitud.</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>¿Qué es un sello digital?</summary>
+    <p>Es la constancia de que usted, identificado con su usuario institucional, selló el documento en PFPA-FIRMA en la fecha y hora indicadas. Sustituye la firma autógrafa en los formatos de solicitud de servicios tecnológicos de la DDT. No es una firma electrónica ni sustituye a la e.firma. Cualquier alteración del documento o de la hoja de sellos se detecta al verificarlo.</p>
+  </details>
+
+  <details>
+    <summary>¿Para qué documentos sirve el sello?</summary>
+    <p>Únicamente para los formatos de solicitud de servicios tecnológicos dirigidos a la DDT y para las constancias que emite la propia DDT sobre ellos. No es válido para otros trámites ni documentos.</p>
+  </details>
+
+  <div class="contacto">
+    <strong>¿Necesita más ayuda?</strong>
+    <span>Escriba a la mesa de servicio de la DDT: <a href="mailto:{{ cfg.CORREO_MESA }}">{{ cfg.CORREO_MESA }}</a></span>
+  </div>
+</section>
+{% endblock %}

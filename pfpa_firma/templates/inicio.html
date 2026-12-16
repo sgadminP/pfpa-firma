@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block titulo %}Constancia de la DDT · PFPA-FIRMA{% endblock %}
+{% block contenido %}
+
+{% if ultima %}
+<div class="mensaje exito aviso-folio" role="status">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="M22 4 12 14l-3-3"/></svg>
+  <span>Constancia sellada con el folio <strong>{{ ultima.folio }}</strong>.</span>
+  <span class="aviso-acciones">
+    <a href="{{ url_for('web.ver', operacion_id=ultima.id) }}" class="boton-contorno-verde" data-vista-previa="{{ url_for('web.ver', operacion_id=ultima.id) }}" data-titulo="{{ ultima.folio }}" target="_blank" rel="noopener">Ver</a>
+    <a href="{{ url_for('web.descargar', operacion_id=ultima.id) }}" class="boton-verde">Descargar PDF sellado</a>
+  </span>
+</div>
+{% endif %}
+
+<section class="tarjeta">
+  <h1>Constancia de la DDT</h1>
+  <p class="ayuda">Exclusivo para el titular y los jefes de departamento de la DDT. Agrega una hoja de SELLOS DIGITALES de la DDT a un PDF: constancias, aclaraciones o validaciones sobre solicitudes de servicios tecnológicos, incluidas las capturadas en línea.</p>
+  <ol class="pasos pasos-lista">
+    <li><b>1</b><span>Cargue el PDF. Si es una solicitud en línea, cárguelo tal como se descargó de PFPA-FIRMA.</span></li>
+    <li><b>2</b><span>Escriba, si aplica, la nota de la DDT. <strong>Se imprime en el sello y queda firmada:</strong> cualquier cambio posterior a su texto invalida el sello.</span></li>
+    <li><b>3</b><span>Oprima <strong>Sellar constancia</strong> y descargue el PDF. Queda registrado en Mis documentos sellados con su folio.</span></li>
+  </ol>
+  <p class="deslinde" role="note">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+    <span>El sello de la DDT solo es válido para asuntos de servicios tecnológicos dirigidos a la DDT. Su uso con un fin distinto es responsabilidad exclusiva de quien lo realiza.</span>
+  </p>
+
+  <form method="post" action="{{ url_for('web.sellar') }}" enctype="multipart/form-data" class="carga" id="form-carga">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label for="documento" class="zona" id="zona">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3-3 3 3"/></svg>
+      <strong>Arrastre aquí el PDF o haga clic para seleccionarlo</strong>
+      <span>Hasta {{ cfg.PAGINAS_MAXIMAS }} hojas y {{ cfg.TAMANO_MAXIMO_MB }} MB</span>
+    </label>
+    <input type="file" id="documento" name="documento" accept="application/pdf,.pdf" required class="carga-input" data-max-mb="{{ cfg.TAMANO_MAXIMO_MB }}">
+
+    <div class="seleccion" id="seleccion" hidden>
+      <svg class="seleccion-icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+      <span class="seleccion-datos">
+        <strong id="seleccion-nombre"></strong>
+        <small id="seleccion-tamano"></small>
+      </span>
+      <button type="button" class="boton-contorno-verde" id="btn-previsualizar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        Previsualizar
+      </button>
+      <button type="button" class="boton-texto" id="btn-quitar">Quitar</button>
+    </div>
+    <p class="carga-error" id="carga-error" role="alert" hidden></p>
+
+    <div class="observaciones">
+      <label for="nota">Nota de la DDT <span>(opcional, se imprime en el sello)</span></label>
+      <textarea id="nota" name="nota" rows="3" maxlength="600" placeholder="Por ejemplo: Se valida la solicitud; el equipo se entregó el 03/12/2026 al designado."></textarea>
+      <small>Hasta 600 caracteres. Queda impresa en la hoja de SELLOS DIGITALES y forma parte de lo que se firma.</small>
+    </div>
+    <div class="carga-acciones">
+      <button type="submit" class="boton-guinda" id="btn-sellar" disabled
+              data-confirmar="La nota y el documento quedarán sellados por la DDT y no podrán modificarse. ¿Desea continuar?">Sellar constancia</button>
+    </div>
+  </form>
+</section>
+
+{% include "_visor.html" %}
+{% endblock %}

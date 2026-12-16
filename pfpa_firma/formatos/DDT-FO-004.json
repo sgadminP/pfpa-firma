@@ -1,0 +1,536 @@
+{
+  "codigo": "DDT-FO-004",
+  "titulo": "Solicitud de Retención de Activos Tecnológicos",
+  "version": "1.0",
+  "fecha_emision": "20/11/2026",
+  "encabezado": [
+    "Procuraduría Federal de Protección al Ambiente",
+    "Unidad de Administración y Finanzas",
+    "Dirección de Desarrollo Tecnológico"
+  ],
+  "descripcion": "Para retener, renovar o liberar el equipo y las cuentas de un usuario que causa baja o cambia de adscripción. La llena el jefe inmediato del usuario (o, en su ausencia, su superior jerárquico).",
+  "secciones": [
+    {
+      "id": "general",
+      "titulo": "",
+      "campos": [
+        {
+          "id": "fecha_solicitud",
+          "etiqueta": "Fecha de la solicitud",
+          "tipo": "fecha_automatica",
+          "ancho": 2
+        }
+      ]
+    },
+    {
+      "id": "modalidad",
+      "titulo": "1. Modalidad",
+      "campos": [
+        {
+          "id": "modalidad",
+          "etiqueta": "Modalidad",
+          "tipo": "opciones",
+          "requerido": true,
+          "opciones": [
+            "Retención",
+            "Renovación",
+            "Liberación"
+          ]
+        },
+        {
+          "id": "folio",
+          "etiqueta": "Folio del ticket (solo Renovación o Liberación)",
+          "tipo": "texto",
+          "requerido": true,
+          "visible_si": {
+            "modalidad": [
+              "Renovación",
+              "Liberación"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "usuario",
+      "titulo": "2. Datos del usuario",
+      "campos": [
+        {
+          "id": "usuario_nombre",
+          "etiqueta": "Nombre completo",
+          "tipo": "texto",
+          "requerido": true
+        },
+        {
+          "id": "usuario_empleado",
+          "etiqueta": "Número de empleado",
+          "tipo": "texto",
+          "requerido": true
+        },
+        {
+          "id": "usuario_puesto",
+          "etiqueta": "Puesto",
+          "tipo": "texto",
+          "requerido": true
+        },
+        {
+          "id": "usuario_adscripcion",
+          "etiqueta": "Adscripción actual",
+          "tipo": "texto",
+          "requerido": true
+        },
+        {
+          "id": "usuario_movimiento",
+          "etiqueta": "Movimiento",
+          "tipo": "opciones",
+          "requerido": true,
+          "opciones": [
+            "Baja",
+            "Cambio de adscripción"
+          ]
+        },
+        {
+          "id": "usuario_correo",
+          "etiqueta": "Correo institucional",
+          "tipo": "correo",
+          "requerido": true
+        },
+        {
+          "id": "usuario_fecha_movimiento",
+          "etiqueta": "Fecha efectiva del movimiento",
+          "tipo": "fecha",
+          "requerido": true
+        }
+      ]
+    },
+    {
+      "id": "activos",
+      "titulo": "3. Activos tecnológicos (marque los que apliquen)",
+      "reglas": [
+        {
+          "tipo": "al_menos_uno",
+          "campos": [
+            "activo_equipo",
+            "activo_cuentas"
+          ],
+          "mensaje": "Marque al menos un activo: Equipo o Cuentas."
+        },
+        {
+          "tipo": "al_menos_uno",
+          "campos": [
+            "cuenta_red",
+            "cuenta_correo",
+            "cuenta_o365"
+          ],
+          "visible_si": {
+            "activo_cuentas": [
+              true
+            ]
+          },
+          "mensaje": "Indique qué cuentas: Red, Correo u O365."
+        }
+      ],
+      "campos": [
+        {
+          "id": "activo_equipo",
+          "etiqueta": "Equipo",
+          "tipo": "casilla",
+          "ancho": 2
+        },
+        {
+          "id": "equipo_descripcion",
+          "etiqueta": "Equipo (tipo, marca, modelo)",
+          "tipo": "texto",
+          "requerido": true,
+          "visible_si": {
+            "activo_equipo": [
+              true
+            ]
+          }
+        },
+        {
+          "id": "equipo_inventario",
+          "etiqueta": "Número de inventario o serie",
+          "tipo": "texto",
+          "requerido": true,
+          "visible_si": {
+            "activo_equipo": [
+              true
+            ]
+          }
+        },
+        {
+          "id": "equipo_ubicacion",
+          "etiqueta": "Ubicación actual",
+          "tipo": "opciones",
+          "requerido": true,
+          "opciones": [
+            "En el área del usuario",
+            "En la DDT"
+          ],
+          "visible_si": {
+            "activo_equipo": [
+              true
+            ]
+          }
+        },
+        {
+          "id": "equipo_acceso",
+          "etiqueta": "Acceso al equipo",
+          "tipo": "opciones",
+          "requerido": true,
+          "opciones": [
+            "Sin acceso",
+            "Con acceso"
+          ],
+          "visible_si": {
+            "activo_equipo": [
+              true
+            ]
+          }
+        },
+        {
+          "id": "equipo_justificacion_acceso",
+          "etiqueta": "Justificación del acceso (solo si pide acceso)",
+          "tipo": "texto_largo",
+          "requerido": true,
+          "ancho": 2,
+          "visible_si": {
+            "activo_equipo": [
+              true
+            ],
+            "equipo_acceso": [
+              "Con acceso"
+            ]
+          }
+        },
+        {
+          "id": "activo_cuentas",
+          "etiqueta": "Cuentas",
+          "tipo": "casilla",
+          "ancho": 2
+        },
+        {
+          "id": "cuenta_red",
+          "etiqueta": "Red (directorio activo)",
+          "tipo": "casilla",
+          "visible_si": {
+            "activo_cuentas": [
+              true
+            ]
+          }
+        },
+        {
+          "id": "cuenta_correo",
+          "etiqueta": "Correo",
+          "tipo": "casilla",
+          "visible_si": {
+            "activo_cuentas": [
+              true
+            ]
+          }
+        },
+        {
+          "id": "cuenta_o365",
+          "etiqueta": "O365 (incluye OneDrive)",
+          "tipo": "casilla",
+          "visible_si": {
+            "activo_cuentas": [
+              true
+            ]
+          }
+        },
+        {
+          "id": "cuentas_acceso",
+          "etiqueta": "Acceso a las cuentas",
+          "tipo": "opciones",
+          "requerido": true,
+          "opciones": [
+            "Sin acceso",
+            "Acceso delegado al solicitante",
+            "Acceso delegado al designado"
+          ],
+          "visible_si": {
+            "activo_cuentas": [
+              true
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "motivo",
+      "titulo": "4. Motivo (solo Retención y Renovación)",
+      "visible_si": {
+        "modalidad": [
+          "Retención",
+          "Renovación"
+        ]
+      },
+      "campos": [
+        {
+          "id": "motivo",
+          "etiqueta": "Motivo",
+          "tipo": "opciones",
+          "requerido": true,
+          "ancho": 2,
+          "opciones": [
+            "Información que no puede respaldarse en otro medio",
+            "Licencias de aplicación que no pueden transferirse",
+            "Sistema o acceso ligado al equipo (p. ej., dirección MAC)",
+            "Investigación judicial",
+            "Auditoría de un órgano fiscalizador",
+            "Otro"
+          ]
+        },
+        {
+          "id": "motivo_justificacion",
+          "etiqueta": "Justificación",
+          "tipo": "texto_largo",
+          "requerido": true,
+          "ancho": 2
+        },
+        {
+          "id": "oficio",
+          "etiqueta": "Oficio o expediente (solo investigación o auditoría)",
+          "tipo": "texto",
+          "requerido": true,
+          "visible_si": {
+            "motivo": [
+              "Investigación judicial",
+              "Auditoría de un órgano fiscalizador"
+            ]
+          }
+        },
+        {
+          "id": "autoridad",
+          "etiqueta": "Autoridad u órgano que la requiere",
+          "tipo": "texto",
+          "requerido": true,
+          "visible_si": {
+            "motivo": [
+              "Investigación judicial",
+              "Auditoría de un órgano fiscalizador"
+            ]
+          }
+        }
+      ],
+      "reglas": [
+        {
+          "tipo": "prohibido",
+          "campo": "modalidad",
+          "si": {
+            "modalidad": [
+              "Renovación"
+            ],
+            "motivo": [
+              "Investigación judicial",
+              "Auditoría de un órgano fiscalizador"
+            ]
+          },
+          "mensaje": "Una retención por investigación judicial o auditoría no se renueva: dura hasta el oficio de conclusión y termina con la modalidad Liberación (DDT-PR-004, P10)."
+        }
+      ]
+    },
+    {
+      "id": "resguardo",
+      "titulo": "5. Resguardo (solo Retención)",
+      "visible_si": {
+        "modalidad": [
+          "Retención"
+        ]
+      },
+      "nota": "El equipo lo resguarda el solicitante. Si lo encomienda a otra persona, indíquela aquí; esa persona valida con su propio sello digital.",
+      "reglas": [
+        {
+          "tipo": "todos_o_ninguno",
+          "campos": [
+            "designado_nombre",
+            "designado_cargo",
+            "designado_empleado",
+            "designado_correo"
+          ],
+          "mensaje": "Si designa a otra persona para el resguardo, complete todos sus datos."
+        },
+        {
+          "tipo": "distintos",
+          "campos": [
+            "designado_correo",
+            "solicitante_correo"
+          ],
+          "mensaje": "El designado debe ser una persona distinta del solicitante."
+        }
+      ],
+      "campos": [
+        {
+          "id": "designado_nombre",
+          "etiqueta": "Nombre del designado",
+          "tipo": "texto"
+        },
+        {
+          "id": "designado_cargo",
+          "etiqueta": "Cargo",
+          "tipo": "texto"
+        },
+        {
+          "id": "designado_empleado",
+          "etiqueta": "Número de empleado",
+          "tipo": "texto"
+        },
+        {
+          "id": "designado_correo",
+          "etiqueta": "Correo institucional",
+          "tipo": "correo"
+        }
+      ]
+    },
+    {
+      "id": "liberacion",
+      "titulo": "6. Liberación (solo Liberación)",
+      "visible_si": {
+        "modalidad": [
+          "Liberación"
+        ]
+      },
+      "nota": "Si el equipo se reasigna, solicite su asignación con DDT-FO-013. Las cuentas se eliminan al liberarse, conforme a DDT-PR-001.",
+      "campos": [
+        {
+          "id": "liberacion_destino",
+          "etiqueta": "Destino del equipo",
+          "tipo": "opciones",
+          "requerido": true,
+          "opciones": [
+            "Baja",
+            "Reasignación"
+          ]
+        },
+        {
+          "id": "liberacion_respaldo",
+          "etiqueta": "¿Requiere respaldo de la información?",
+          "tipo": "opciones",
+          "requerido": true,
+          "opciones": [
+            "No",
+            "Sí (anexo DDT-FO-003)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "solicitante",
+      "titulo": "7. Datos del solicitante (jefe inmediato o, en su ausencia, su superior jerárquico)",
+      "campos": [
+        {
+          "id": "solicitante_nombre",
+          "etiqueta": "Nombre completo",
+          "tipo": "sesion_nombre"
+        },
+        {
+          "id": "solicitante_cargo",
+          "etiqueta": "Cargo",
+          "tipo": "texto",
+          "requerido": true
+        },
+        {
+          "id": "solicitante_adscripcion",
+          "etiqueta": "Adscripción",
+          "tipo": "texto",
+          "requerido": true
+        },
+        {
+          "id": "solicitante_correo",
+          "etiqueta": "Correo institucional",
+          "tipo": "sesion_correo"
+        }
+      ]
+    }
+  ],
+  "que_sigue": {
+    "titulo": "Qué sigue después de esta solicitud",
+    "puntos": [
+      [
+        "Plazo",
+        "solicítelo dentro de los 5 días hábiles siguientes a la fecha efectiva de la baja o del cambio de adscripción, o a la entrega del equipo a la DDT. Vencido el plazo, siguen su curso la baja y la devolución."
+      ],
+      [
+        "Vigencia",
+        "30 días naturales desde que la DDT registra la retención. El día 25 la mesa de ayuda le envía un recordatorio por correo. Para renovarla o liberarla use este mismo formato; si no responde, la retención termina el día 30. Si es por investigación judicial o auditoría, dura hasta el oficio de conclusión y solo se libera con este formato."
+      ],
+      [
+        "Equipo",
+        "lo resguarda usted. Si está en la DDT, se le entrega con la validación de la DDT de este formato. La retención es sin acceso, salvo que lo pida y justifique en la sección 3."
+      ],
+      [
+        "Cuentas",
+        "se deshabilitan y no se eliminan. Sus credenciales no se entregan a nadie; si requiere consultarlas, se otorga acceso delegado."
+      ],
+      [
+        "Respaldo y reasignación",
+        "si requiere respaldo de la información, solicítelo con DDT-FO-003. Si reasigna el equipo, solicite su asignación con DDT-FO-013."
+      ],
+      [
+        "Resguardo institucional",
+        "solicite el cambio de resguardo del equipo conforme a DDT-PR-013."
+      ]
+    ]
+  },
+  "validaciones": [
+    {
+      "rol": "SOLICITANTE",
+      "etiqueta": "Solicitante",
+      "declaracion": "Solicito la retención, renovación o liberación de los activos tecnológicos indicados, conforme a DDT-PR-004. Asumo la responsabilidad de la integridad de los activos y de la información que contienen, y de su resguardo. Notificaré de inmediato a la DDT cualquier circunstancia que represente un riesgo para la seguridad de la información o de los activos tecnológicos institucionales.",
+      "caracter": "Solicita"
+    },
+    {
+      "rol": "DESIGNADO",
+      "etiqueta": "Designado de resguardo",
+      "requerida_si_lleno": "designado_correo",
+      "correo_de": "designado_correo",
+      "declaracion": "Acepto resguardar los activos tecnológicos indicados y asumo, junto con el solicitante, la responsabilidad de su integridad y de la información que contienen.",
+      "nombre_de": "designado_nombre",
+      "condicion_texto": "solo si designa a otra persona",
+      "caracter": "Acepta el resguardo",
+      "despues_de": [
+        "SOLICITANTE"
+      ]
+    },
+    {
+      "rol": "MESA",
+      "etiqueta": "Mesa de servicio de la DDT",
+      "caracter": "Recibe y valida",
+      "grupo": "MESA",
+      "instruccion": "La sella el personal de la mesa de servicio al recibir el PDF en {correo_mesa}.",
+      "declaracion": "La mesa de servicio recibe y valida la solicitud, levanta el ticket y la canaliza a la DDT, conforme a DDT-PR-000.",
+      "despues_de": [
+        "SOLICITANTE",
+        "DESIGNADO"
+      ]
+    },
+    {
+      "rol": "ACUSE",
+      "etiqueta": "Acuse de entrega del equipo",
+      "declaracion": "La DDT hace constar la entrega del equipo retenido al solicitante o al designado (DDT-PR-004, P6).",
+      "requerida_si": {
+        "activo_equipo": [
+          true
+        ],
+        "equipo_ubicacion": [
+          "En la DDT"
+        ]
+      },
+      "despues_de": [
+        "SOLICITANTE",
+        "DESIGNADO",
+        "MESA"
+      ],
+      "condicion_texto": "solo si el equipo está en la DDT",
+      "instruccion": "La sella el personal de la mesa o de la DDT que entrega el equipo, distinto de quien recibió la solicitud.",
+      "caracter": "Entrega",
+      "grupos": [
+        "MESA",
+        "DDT"
+      ]
+    }
+  ],
+  "entrega": "Si designó a otra persona para el resguardo, envíele primero el PDF para que lo acepte con su sello. Después envíelo a la mesa de servicio de la DDT ({correo_mesa}), que lo recibe y valida con su sello."
+}

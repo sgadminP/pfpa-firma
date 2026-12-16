@@ -1,0 +1,301 @@
+{
+  "codigo": "DDT-FO-003",
+  "titulo": "Solicitud de Respaldo de Información Institucional",
+  "version": "1.0",
+  "fecha_emision": "19/11/2026",
+  "encabezado": [
+    "Procuraduría Federal de Protección al Ambiente",
+    "Unidad de Administración y Finanzas",
+    "Dirección de Desarrollo Tecnológico"
+  ],
+  "descripcion": "Para solicitar a la DDT el respaldo de la información institucional de un usuario (OneDrive, correo, equipo de cómputo, servidor, etc.). La llena el jefe inmediato o superior jerárquico.",
+  "secciones": [
+    {
+      "id": "general",
+      "titulo": "",
+      "campos": [
+        {
+          "id": "fecha",
+          "etiqueta": "Fecha de la solicitud",
+          "tipo": "fecha_automatica",
+          "ancho": 2
+        }
+      ]
+    },
+    {
+      "id": "usuario",
+      "titulo": "1. Usuario (persona que tiene o tuvo la información)",
+      "campos": [
+        {
+          "id": "usu_nombre",
+          "etiqueta": "Nombre completo",
+          "tipo": "texto",
+          "requerido": true,
+          "ancho": 2
+        },
+        {
+          "id": "usu_numero",
+          "etiqueta": "Número de empleado",
+          "tipo": "texto",
+          "requerido": true
+        },
+        {
+          "id": "usu_puesto",
+          "etiqueta": "Puesto",
+          "tipo": "texto",
+          "requerido": true
+        },
+        {
+          "id": "usu_adscripcion",
+          "etiqueta": "Adscripción",
+          "tipo": "texto",
+          "requerido": true
+        },
+        {
+          "id": "usu_correo",
+          "etiqueta": "Correo institucional",
+          "tipo": "correo",
+          "requerido": true
+        }
+      ]
+    },
+    {
+      "id": "informacion",
+      "titulo": "2. Información a respaldar",
+      "nota": "Origen (marque todos los que apliquen). En ningún caso se respalda información personal (videos, fotografías, música u otra) ni la almacenada en equipos personales.",
+      "reglas": [
+        {
+          "tipo": "al_menos_uno",
+          "campos": [
+            "ori_onedrive",
+            "ori_sharepoint",
+            "ori_correo",
+            "ori_repositorio",
+            "ori_equipo",
+            "ori_servidor",
+            "ori_otro"
+          ],
+          "mensaje": "Marque al menos un origen de la información."
+        }
+      ],
+      "campos": [
+        {
+          "id": "ori_onedrive",
+          "etiqueta": "OneDrive",
+          "tipo": "casilla"
+        },
+        {
+          "id": "ori_sharepoint",
+          "etiqueta": "SharePoint",
+          "tipo": "casilla"
+        },
+        {
+          "id": "ori_correo",
+          "etiqueta": "Correo electrónico institucional",
+          "tipo": "casilla"
+        },
+        {
+          "id": "ori_repositorio",
+          "etiqueta": "Repositorio institucional",
+          "tipo": "casilla"
+        },
+        {
+          "id": "ori_equipo",
+          "etiqueta": "Equipo de cómputo",
+          "tipo": "casilla"
+        },
+        {
+          "id": "ori_servidor",
+          "etiqueta": "Servidor de red",
+          "tipo": "casilla"
+        },
+        {
+          "id": "ori_otro",
+          "etiqueta": "Otro",
+          "tipo": "casilla"
+        },
+        {
+          "id": "ori_otro_texto",
+          "etiqueta": "Otro origen (cuál)",
+          "tipo": "texto",
+          "requerido": true,
+          "visible_si": {
+            "ori_otro": [
+              true
+            ]
+          }
+        },
+        {
+          "id": "equipo_id",
+          "etiqueta": "Equipo o servidor (inventario o serie)",
+          "tipo": "texto",
+          "requerido": true,
+          "visible_si": {
+            "$alguno": [
+              {
+                "ori_equipo": [
+                  true
+                ]
+              },
+              {
+                "ori_servidor": [
+                  true
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "ubicacion",
+          "etiqueta": "Ubicación (del usuario o del origen)",
+          "tipo": "opciones",
+          "requerido": true,
+          "opciones": [
+            "Oficinas centrales",
+            "Unidad regional"
+          ]
+        },
+        {
+          "id": "unidad_regional",
+          "etiqueta": "Unidad regional (cuál)",
+          "tipo": "texto",
+          "requerido": true,
+          "visible_si": {
+            "ubicacion": [
+              "Unidad regional"
+            ]
+          }
+        },
+        {
+          "id": "alcance",
+          "etiqueta": "Alcance",
+          "tipo": "opciones",
+          "requerido": true,
+          "opciones": [
+            "Total del origen",
+            "Parcial"
+          ]
+        },
+        {
+          "id": "detalle_parcial",
+          "etiqueta": "Si es parcial, carpetas o (en correo) bandejas a respaldar",
+          "tipo": "texto_largo",
+          "requerido": true,
+          "ancho": 2,
+          "visible_si": {
+            "alcance": [
+              "Parcial"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "medio",
+      "titulo": "3. Medio de respaldo",
+      "nota": "La DDT puede recomendar otro medio según el tipo y el volumen de la información; el medio se acuerda con usted.",
+      "campos": [
+        {
+          "id": "medio",
+          "etiqueta": "Medio propuesto",
+          "tipo": "texto",
+          "requerido": true,
+          "ancho": 2
+        }
+      ]
+    },
+    {
+      "id": "motivo",
+      "titulo": "4. Motivo de la solicitud",
+      "campos": [
+        {
+          "id": "motivo",
+          "etiqueta": "Motivo",
+          "tipo": "texto_largo",
+          "requerido": true,
+          "ancho": 2
+        }
+      ]
+    },
+    {
+      "id": "solicitante",
+      "titulo": "5. Datos del solicitante (jefe inmediato o superior jerárquico)",
+      "campos": [
+        {
+          "id": "sol_nombre",
+          "etiqueta": "Nombre completo",
+          "tipo": "sesion_nombre",
+          "ancho": 2
+        },
+        {
+          "id": "sol_cargo",
+          "etiqueta": "Cargo",
+          "tipo": "texto",
+          "requerido": true
+        },
+        {
+          "id": "sol_adscripcion",
+          "etiqueta": "Adscripción",
+          "tipo": "texto",
+          "requerido": true
+        },
+        {
+          "id": "sol_correo",
+          "etiqueta": "Correo institucional",
+          "tipo": "sesion_correo"
+        }
+      ],
+      "reglas": [
+        {
+          "tipo": "distintos",
+          "campos": [
+            "sol_correo",
+            "usu_correo"
+          ],
+          "mensaje": "El usuario no solicita respaldo de su propia información: lo solicita su jefe inmediato o superior jerárquico (DDT-PR-003, P1)."
+        }
+      ]
+    }
+  ],
+  "que_sigue": {
+    "titulo": "Qué sigue después de esta solicitud",
+    "puntos": [
+      [
+        "Quién lo hace",
+        "la DDT realiza el respaldo y se lo entrega a usted, que es el responsable ante la DDT. Si es de un equipo de cómputo de una unidad regional, lo realiza el enlace informático de la unidad."
+      ],
+      [
+        "Plazo",
+        "la DDT le informará por el ticket la fecha estimada de entrega."
+      ],
+      [
+        "Revisión",
+        "usted tiene 10 días hábiles, desde la fecha de entrega, para revisar el respaldo y emitir observaciones sobre su integridad, respondiendo al correo de cierre del ticket. Se revisan en conjunto con la DDT; si hay información dañada o irrecuperable, la DDT emite un dictamen técnico. En equipos de cómputo de unidades regionales no aplican la revisión ni el dictamen; las observaciones se atienden con el enlace informático."
+      ],
+      [
+        "Conformidad",
+        "si pasan los 10 días hábiles sin observaciones, se entiende que usted recibió la información a su entera satisfacción y la DDT queda deslindada de observaciones posteriores."
+      ]
+    ]
+  },
+  "validaciones": [
+    {
+      "rol": "SOLICITANTE",
+      "etiqueta": "Solicitante",
+      "declaracion": "Solicito el respaldo de la información del usuario referido, conforme a DDT-PR-003, y quedo enterado de los plazos y condiciones de esta solicitud. La información que me sea entregada en medios extraíbles será tratada de acuerdo con la normatividad referente a la protección de datos personales y su uso será únicamente en el ámbito institucional y dentro de mis atribuciones y facultades.",
+      "caracter": "Solicita"
+    },
+    {
+      "rol": "MESA",
+      "etiqueta": "Mesa de servicio de la DDT",
+      "caracter": "Recibe y valida",
+      "grupo": "MESA",
+      "instruccion": "La sella el personal de la mesa de servicio al recibir el PDF en {correo_mesa}.",
+      "declaracion": "La mesa de servicio recibe y valida la solicitud, levanta el ticket y la canaliza a la DDT, conforme a DDT-PR-000.",
+      "despues_de": [
+        "SOLICITANTE"
+      ]
+    }
+  ],
+  "entrega": "Descargue el PDF y envíelo a la mesa de servicio de la DDT ({correo_mesa}), que lo recibe y valida con su sello."
+}

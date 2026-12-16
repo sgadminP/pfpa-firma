@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block titulo %}Confirmar validación · PFPA-FIRMA{% endblock %}
+{% block contenido %}
+<section class="tarjeta">
+  <p class="formato-codigo">{{ defn.codigo }} · {{ defn.titulo }}</p>
+  <div class="tarjeta-cabecera">
+    <h1>Validar como {{ rol.etiqueta }}</h1>
+    <span class="folio-grande">{{ s.folio }}</span>
+  </div>
+  <p class="ayuda">Revise el documento completo antes de validar. Validaciones registradas: {{ hechas|length }}.</p>
+
+  <div class="previa-incrustada">
+    <iframe src="{{ url_for('web.solicitud_ver', solicitud_id=s.id) }}" title="Documento {{ s.folio }}"></iframe>
+  </div>
+
+  <div class="declaracion">
+    <strong>Al validar usted declara:</strong>
+    <p>{{ rol.declaracion }}</p>
+  </div>
+
+  <form method="post" action="{{ url_for('web.validar_confirmar') }}" class="acciones-form">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <a href="{{ url_for('web.validar') }}" class="boton-texto">Cancelar</a>
+    <span class="separador"></span>
+    <button type="submit" class="boton-guinda">Validar</button>
+  </form>
+</section>
+{% endblock %}

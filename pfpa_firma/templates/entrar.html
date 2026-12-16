@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block titulo %}Iniciar sesión · PFPA-FIRMA{% endblock %}
+{% block clase_body %}pagina-entrar{% endblock %}
+{% block cuerpo %}
+<div class="entrar">
+  <aside class="entrar-panel">
+    <img src="{{ url_for('static', filename='img/logo-profepa-blanco.png') }}" alt="PROFEPA, Procuraduría Federal de Protección al Ambiente" class="entrar-logo">
+    <hr>
+    <p class="entrar-lema">Sellado digital de las solicitudes de servicios de tecnologías de la información</p>
+  </aside>
+
+  <main class="entrar-zona">
+    <section class="entrar-tarjeta">
+      <h1>PFPA-FIRMA</h1>
+      <p class="entrar-sub">Dirección de Desarrollo Tecnológico</p>
+      <span class="entrar-filete" aria-hidden="true"></span>
+      <h2>Bienvenido(a)</h2>
+      <p class="entrar-ayuda">Ingrese con su usuario y contraseña institucionales, los mismos de su equipo de cómputo.</p>
+
+      {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% for categoria, mensaje in mensajes %}
+          <div class="mensaje {{ categoria }}" role="alert">{{ mensaje }}</div>
+        {% endfor %}
+      {% endwith %}
+
+      <form method="post" action="{{ url_for('web.entrar') }}" class="entrar-form">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <label class="campo">
+          <span class="visual-oculto">Usuario</span>
+          <svg class="campo-icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <input name="usuario" value="{{ usuario }}" placeholder="Usuario" autocomplete="username" autocapitalize="off" spellcheck="false" required autofocus>
+        </label>
+        <label class="campo">
+          <span class="visual-oculto">Contraseña</span>
+          <svg class="campo-icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <input id="contrasena" name="contrasena" type="password" placeholder="Contraseña" autocomplete="current-password" required>
+          <button type="button" class="campo-ojo" data-mostrar="contrasena" aria-label="Mostrar contraseña" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </label>
+        <button type="submit" class="boton-guinda boton-ancho">Ingresar
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </form>
+      <p class="entrar-soporte">¿Problemas para ingresar? Contacte a la mesa de ayuda de la DDT.</p>
+    </section>
+  </main>
+
+  <footer class="pie entrar-pie">
+    <span>PFPA-FIRMA v{{ version }} · Dirección de Desarrollo Tecnológico · PROFEPA</span>
+    <span>Uso institucional exclusivo</span>
+  </footer>
+</div>
+{% endblock %}

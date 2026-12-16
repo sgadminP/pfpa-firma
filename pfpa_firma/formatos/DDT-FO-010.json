@@ -1,0 +1,352 @@
+{
+  "codigo": "DDT-FO-010",
+  "titulo": "Aviso de Salida de Bienes Informáticos",
+  "version": "1.0",
+  "fecha_emision": "20/11/2026",
+  "encabezado": [
+    "Procuraduría Federal de Protección al Ambiente",
+    "Unidad de Administración y Finanzas",
+    "Dirección de Desarrollo Tecnológico"
+  ],
+  "descripcion": "Para sacar de la oficina computadoras, proyectores, mouse, teclados o pantallas. Lo llena el jefe inmediato del usuario (solicitante), que autoriza la salida; después sellan el usuario (responsiva) y, según la oficina, Recursos Materiales y la DDT o el encargado de la oficina regional. El aviso no pasa por la mesa de ayuda.",
+  "secciones": [
+    {
+      "id": "general",
+      "titulo": "",
+      "campos": [
+        {
+          "id": "fecha_aviso",
+          "etiqueta": "Fecha del aviso",
+          "tipo": "fecha_automatica",
+          "ancho": 2
+        }
+      ]
+    },
+    {
+      "id": "usuario",
+      "titulo": "1. Datos del usuario",
+      "campos": [
+        {
+          "id": "u_nombre",
+          "etiqueta": "Nombre completo",
+          "tipo": "texto",
+          "ancho": 2,
+          "requerido": true
+        },
+        {
+          "id": "u_numemp",
+          "etiqueta": "Número de empleado",
+          "tipo": "texto",
+          "requerido": true
+        },
+        {
+          "id": "u_puesto",
+          "etiqueta": "Puesto",
+          "tipo": "texto",
+          "requerido": true
+        },
+        {
+          "id": "u_adsc",
+          "etiqueta": "Adscripción",
+          "tipo": "texto",
+          "requerido": true
+        },
+        {
+          "id": "u_ext",
+          "etiqueta": "Extensión",
+          "tipo": "texto",
+          "requerido": true
+        },
+        {
+          "id": "u_correo",
+          "etiqueta": "Correo institucional",
+          "tipo": "correo",
+          "requerido": true
+        },
+        {
+          "id": "u_oficina",
+          "etiqueta": "Oficina de la que salen los bienes",
+          "tipo": "texto",
+          "requerido": true
+        },
+        {
+          "id": "tipo_oficina",
+          "etiqueta": "Tipo de oficina",
+          "tipo": "opciones",
+          "requerido": true,
+          "opciones": [
+            "Oficinas centrales",
+            "Oficina regional"
+          ]
+        },
+        {
+          "id": "encargado_nombre",
+          "etiqueta": "Encargado de la oficina regional",
+          "tipo": "texto",
+          "requerido": true,
+          "visible_si": {
+            "tipo_oficina": [
+              "Oficina regional"
+            ]
+          }
+        },
+        {
+          "id": "encargado_correo",
+          "etiqueta": "Correo institucional del encargado",
+          "tipo": "correo",
+          "requerido": true,
+          "visible_si": {
+            "tipo_oficina": [
+              "Oficina regional"
+            ]
+          }
+        }
+      ],
+      "nota": "El usuario sella la responsiva con su propio usuario institucional: verifique que el correo sea exactamente el de su cuenta.",
+      "reglas": [
+        {
+          "tipo": "distintos",
+          "campos": [
+            "u_correo",
+            "s_correo"
+          ],
+          "mensaje": "El usuario que retira los bienes no puede ser el mismo jefe que autoriza la salida."
+        }
+      ]
+    },
+    {
+      "id": "bienes",
+      "titulo": "2. Bienes que salen (computadora, proyector, mouse, teclado o pantalla)",
+      "nota": "El cargador y los cables propios de cada bien salen con él.",
+      "campos": [
+        {
+          "id": "bienes",
+          "etiqueta": "Bienes",
+          "tipo": "tabla",
+          "ancho": 2,
+          "filas": 5,
+          "minimo": 1,
+          "obligatorias": [
+            "bien",
+            "marca",
+            "serie"
+          ],
+          "columnas": [
+            {
+              "id": "bien",
+              "etiqueta": "Bien",
+              "tipo": "opciones",
+              "proporcion": 0.2,
+              "opciones": [
+                "Computadora",
+                "Proyector",
+                "Mouse",
+                "Teclado",
+                "Pantalla"
+              ]
+            },
+            {
+              "id": "marca",
+              "etiqueta": "Marca y modelo",
+              "tipo": "texto",
+              "proporcion": 0.34
+            },
+            {
+              "id": "serie",
+              "etiqueta": "Número de serie",
+              "tipo": "texto",
+              "proporcion": 0.23
+            },
+            {
+              "id": "inv",
+              "etiqueta": "Inventario o etiqueta",
+              "tipo": "texto",
+              "proporcion": 0.23
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "motivo",
+      "titulo": "3. Motivo, lugar y fechas",
+      "nota": "El aviso ampara la salida solo hasta la fecha de retorno. Si necesita más tiempo, presente un nuevo aviso antes de que venza.",
+      "reglas": [
+        {
+          "tipo": "fecha_orden",
+          "desde": "f_salida",
+          "hasta": "f_retorno",
+          "mensaje": "La fecha de retorno no puede ser anterior a la fecha de salida."
+        }
+      ],
+      "campos": [
+        {
+          "id": "motivo",
+          "etiqueta": "Motivo (actividad o comisión para la que se requieren los bienes)",
+          "tipo": "texto_largo",
+          "requerido": true,
+          "ancho": 2
+        },
+        {
+          "id": "lugar",
+          "etiqueta": "Lugar donde se utilizarán",
+          "tipo": "texto",
+          "requerido": true,
+          "ancho": 2
+        },
+        {
+          "id": "f_salida",
+          "etiqueta": "Fecha de salida",
+          "tipo": "fecha",
+          "requerido": true
+        },
+        {
+          "id": "f_retorno",
+          "etiqueta": "Fecha de retorno",
+          "tipo": "fecha",
+          "requerido": true
+        }
+      ]
+    },
+    {
+      "id": "solicitante",
+      "titulo": "4. Datos del solicitante (jefe inmediato del usuario, o su superior jerárquico en su ausencia)",
+      "campos": [
+        {
+          "id": "s_nombre",
+          "etiqueta": "Nombre completo",
+          "tipo": "sesion_nombre",
+          "ancho": 2
+        },
+        {
+          "id": "s_cargo",
+          "etiqueta": "Cargo",
+          "tipo": "texto",
+          "requerido": true
+        },
+        {
+          "id": "s_adsc",
+          "etiqueta": "Adscripción",
+          "tipo": "texto",
+          "requerido": true
+        },
+        {
+          "id": "s_correo",
+          "etiqueta": "Correo institucional",
+          "tipo": "sesion_correo"
+        }
+      ]
+    }
+  ],
+  "que_sigue": {
+    "titulo": "Qué sigue después de este aviso",
+    "puntos": [
+      [
+        "Sellos",
+        "antes de retirar los bienes, el presente aviso debe contar con los sellos digitales del usuario, el jefe inmediato, la Dirección de Recursos Materiales y Servicios Generales y la DDT. En oficinas regionales, los del usuario, el jefe inmediato y el encargado de la oficina regional."
+      ],
+      [
+        "Retorno",
+        "al reintegrar los bienes, el usuario lo notifica por correo a la DDT, con copia al jefe que autorizó la salida."
+      ],
+      [
+        "Robo, pérdida o daño",
+        "el usuario lo reporta a la DDT por la mesa de ayuda; se levanta un ticket y la DDT le informa el procedimiento a seguir. En robo o pérdida, además, realiza las gestiones legales para levantar el acta."
+      ],
+      [
+        "Acceso desde fuera de la red",
+        "si requiere ingresar a aplicaciones institucionales, solicite la VPN con DDT-FO-005."
+      ]
+    ]
+  },
+  "textos": [
+    {
+      "titulo": "Responsiva del usuario",
+      "parrafos": [
+        "Retiro los bienes descritos en este aviso bajo mi responsabilidad, derivado del ejercicio de mis funciones y en el ámbito de mis facultades y atribuciones. Me obligo a lo siguiente:",
+        "1. Uso. Los utilizaré única y exclusivamente para trabajar y dar continuidad a mis actividades y funciones, en el lugar y durante el periodo señalados en este aviso. No los prestaré ni los cederé a terceros.",
+        "2. Cuidado. Los conservaré en óptimas condiciones físicas. No los dejaré sin vigilancia en vehículos, transporte ni lugares públicos, ni modificaré su configuración ni retiraré sus protecciones de seguridad.",
+        "3. Daño, pérdida y robo. Respondo de cualquier daño o desperfecto, parcial o total, que sufran los bienes, así como de su pérdida o robo, desde que salgan de las instalaciones y hasta que los reintegre.",
+        "4. Robo o pérdida. Los reportaré de inmediato a la DDT por la mesa de ayuda y realizaré las gestiones legales para levantar el acta correspondiente, a fin de que la DDT pueda solicitar la reposición de los bienes. Entiendo que la reposición depende de las condiciones de los seguros o, en su caso, del contrato de servicios.",
+        "5. Irregularidades. Informaré por escrito a mi jefe inmediato y a la DDT de cualquier daño, falla o irregularidad que conozca en los bienes, para que se tomen las medidas procedentes.",
+        "6. Información. Soy responsable del contenido de los archivos y de la información que contengan los bienes mientras estén bajo mi resguardo, y de su tratamiento conforme a la Ley General de Protección de Datos Personales en Posesión de Sujetos Obligados.",
+        "7. Propiedad y devolución. Reconozco que los bienes son propiedad de la institución o, en su caso, de un proveedor de servicios. Los entregaré a la autoridad correspondiente en cuanto me sean solicitados, al concluir el cargo que desempeño o al cambiar de adscripción, y a más tardar en la fecha de retorno señalada.",
+        "8. Retorno. Al reintegrar los bienes lo notificaré por correo a la DDT, con copia al jefe que autorizó la salida.",
+        "Firmo con pleno conocimiento de lo anterior."
+      ]
+    }
+  ],
+  "validaciones": [
+    {
+      "rol": "SOLICITANTE",
+      "etiqueta": "Solicitante (jefe inmediato)",
+      "declaracion": "Como jefe inmediato o superior jerárquico, autorizo la salida de los bienes descritos en este aviso.",
+      "caracter": "Solicita y autoriza"
+    },
+    {
+      "rol": "USUARIO",
+      "etiqueta": "Usuario",
+      "correo_de": "u_correo",
+      "nombre_de": "u_nombre",
+      "despues_de": [
+        "SOLICITANTE"
+      ],
+      "declaracion": "Retiro los bienes bajo mi responsabilidad y acepto las obligaciones de la Responsiva del usuario.",
+      "declaracion_pdf": "Responsiva del usuario (ver texto anterior).",
+      "caracter": "Responsiva"
+    },
+    {
+      "rol": "DRMSG",
+      "etiqueta": "Dirección de Recursos Materiales y Servicios Generales",
+      "grupo": "DRMSG",
+      "requerida_si": {
+        "tipo_oficina": [
+          "Oficinas centrales"
+        ]
+      },
+      "despues_de": [
+        "USUARIO"
+      ],
+      "condicion_texto": "solo oficinas centrales",
+      "declaracion": "Enterado de la salida de los bienes descritos en este aviso.",
+      "caracter": "Enterado"
+    },
+    {
+      "rol": "DDT",
+      "etiqueta": "Dirección de Desarrollo Tecnológico",
+      "grupo": "DDT",
+      "requerida_si": {
+        "tipo_oficina": [
+          "Oficinas centrales"
+        ]
+      },
+      "despues_de": [
+        "USUARIO",
+        "DRMSG"
+      ],
+      "condicion_texto": "solo oficinas centrales; firma un jefe de departamento o el titular",
+      "instruccion": "La sella el titular o un jefe de departamento de la DDT, cargando el PDF en Validar solicitud.",
+      "declaracion": "Enterado de la salida de los bienes descritos en este aviso.",
+      "caracter": "Enterado"
+    },
+    {
+      "rol": "ENCARGADO",
+      "etiqueta": "Encargado de la oficina regional",
+      "correo_de": "encargado_correo",
+      "nombre_de": "encargado_nombre",
+      "requerida_si": {
+        "tipo_oficina": [
+          "Oficina regional"
+        ]
+      },
+      "despues_de": [
+        "USUARIO"
+      ],
+      "condicion_texto": "solo oficinas regionales, en lugar de Recursos Materiales y la DDT",
+      "declaracion": "Enterado de la salida de los bienes descritos en este aviso.",
+      "caracter": "Enterado"
+    }
+  ],
+  "entrega": "Descargue el PDF y entréguelo al usuario para que selle la responsiva; después debe llevarlo a quienes firman de enterado. El aviso no se envía a la mesa de ayuda (DDT-PR-010).",
+  "entrega_completa": "El usuario debe portar este aviso al retirar los bienes (DDT-PR-010, P13)."
+}

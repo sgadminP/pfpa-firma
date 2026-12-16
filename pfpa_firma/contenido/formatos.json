@@ -1,0 +1,4 @@
+{
+  "_instrucciones": "Lista de formatos que se muestra en la sección 'Formatos de solicitud'. Cada formato: nombre, codigo (opcional), descripcion (procedimiento) y archivo (nombre del archivo en static/formatos/, o vacío si aún no está disponible para descarga).",
+  "formatos": []
+}

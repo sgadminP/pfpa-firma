@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block titulo %}{{ s.folio }} · PFPA-FIRMA{% endblock %}
+{% block contenido %}
+
+{% if recien_sellada %}
+<div class="mensaje exito" role="status">
+  Solicitud sellada con el folio <strong>{{ s.folio }}</strong>. {{ (defn.entrega or 'Descargue el PDF y envíelo a quienes deben validarlo (ver abajo).').replace('{correo_mesa}', cfg.CORREO_MESA) }}
+</div>
+{% endif %}
+
+<section class="tarjeta">
+  <p class="formato-codigo">{{ defn.codigo }} · Versión {{ s.formato_version }}</p>
+  <div class="tarjeta-cabecera">
+    <h1>{{ defn.titulo }}</h1>
+    <span class="folio-grande">{{ s.folio }}</span>
+  </div>
+  <p>
+    {% if s.estado == 'COMPLETA' %}<span class="estado completa">Completa</span>{% if defn.entrega_completa %} <span class="ayuda">{{ defn.entrega_completa.replace('{correo_mesa}', cfg.CORREO_MESA) }}</span>{% endif %}
+    {% else %}<span class="estado en_validacion">En validación · {{ hechas|length }} de {{ hechas|length + pendientes|length }}</span>{% endif %}
+  </p>
+
+  <div class="acciones-form izquierda">
+    <a href="{{ url_for('web.solicitud_ver', solicitud_id=s.id) }}" class="boton-contorno-verde"
+       data-vista-previa="{{ url_for('web.solicitud_ver', solicitud_id=s.id) }}" data-titulo="{{ s.folio }}" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg> Ver PDF</a>
+    <a href="{{ url_for('web.solicitud_descargar', solicitud_id=s.id) }}" class="boton-verde">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg> Descargar PDF actual</a>
+  </div>
+
+  <h2 class="subtitulo">Ruta de sellos</h2>
+  <ol class="validaciones">
+    {% for paso in ruta %}
+    {% set v = paso.v %}
+    <li class="{{ 'hecha' if paso.hecha else 'pendiente' }}">
+      {% if paso.hecha %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="M22 4 12 14l-3-3"/></svg>
+      {% else %}<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>{% endif %}
+      <span>
+        <strong>{{ loop.index }}. {{ v.etiqueta }}</strong>{% if v.caracter %} <span class="caracter">{{ v.caracter }}</span>{% endif %}
+        {% if paso.hecha %}
+          <span>Sellado por {{ paso.hecha.evidencia_nombre }}</span><small>{{ paso.hecha.fecha_sello|hora_local }}</small>
+        {% else %}
+          <span>Pendiente · {{ paso.quien }}</span>
+          <small>{% if v.correo_de %}Carga el PDF en Validar solicitud con su usuario institucional.{% elif v.instruccion %}{{ v.instruccion.replace('{correo_mesa}', cfg.CORREO_MESA) }}{% else %}Carga el PDF en Validar solicitud.{% endif %}{% if paso.antes %} Procede después de: {{ paso.antes|join(', ') }}.{% endif %}</small>
+        {% endif %}
+      </span>
+    </li>
+    {% endfor %}
+  </ol>
+
+  {% if s.observaciones and s.usuario_id == usuario.id %}
+  <p class="observacion"><span>Observaciones:</span> {{ s.observaciones }}</p>
+  {% endif %}
+</section>
+{% include "_visor.html" %}
+{% endblock %}

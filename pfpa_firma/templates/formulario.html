@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% block titulo %}{{ defn.codigo }} · PFPA-FIRMA{% endblock %}
+{% block contenido %}
+<section class="tarjeta">
+  <p class="formato-codigo">{{ defn.codigo }} · Versión {{ defn.version }}{% if solicitud %} · <span class="estado borrador">Borrador</span>{% endif %}</p>
+  <h1>{{ defn.titulo }}</h1>
+  {% if defn.descripcion %}<p class="ayuda">{{ defn.descripcion }}</p>{% endif %}
+
+  {% if generales or errores %}
+  <div class="mensaje error" role="alert">
+    <strong>Revise la solicitud antes de sellarla:</strong>
+    <ul class="lista-errores">
+      {% for g in generales %}<li>{{ g }}</li>{% endfor %}
+      {% if errores %}<li>Hay {{ errores|length }} dato(s) por completar o corregir, marcados abajo.</li>{% endif %}
+    </ul>
+  </div>
+  {% endif %}
+
+  <form method="post" action="{{ url_for('web.solicitud_guardar') }}" class="formulario" id="form-solicitud" novalidate>
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="codigo" value="{{ defn.codigo }}">
+    {% if solicitud %}<input type="hidden" name="solicitud_id" value="{{ solicitud.id }}">{% endif %}
+
+    {% for seccion in defn.secciones %}
+    <fieldset class="seccion" {% if seccion.visible_si %}data-visible-si="{{ como_json(seccion.visible_si) }}"{% endif %}
+              {% if not seccion_visible(seccion, datos) %}hidden{% endif %}>
+      {% if seccion.titulo %}<legend>{{ seccion.titulo }}</legend>{% endif %}
+      {% if seccion.nota %}<p class="seccion-nota">{{ seccion.nota }}</p>{% endif %}
+      <div class="rejilla">
+      {% for campo in seccion.campos %}
+        {% set id = campo.id %}
+        {% set valor = datos.get(id) %}
+        <div class="campo-f {% if campo.ancho == 2 or campo.tipo in ('texto_largo',) %}ancho{% endif %} {% if campo.tipo == 'casilla' %}casilla-f{% endif %} {% if errores.get(id) %}con-error{% endif %}"
+             {% if campo.visible_si %}data-visible-si="{{ como_json(campo.visible_si) }}"{% endif %}
+             {% if not visible(campo, datos) %}hidden{% endif %}>
+          {% if campo.tipo == 'tabla' %}
+            <span class="etiqueta-tabla">{{ campo.etiqueta }}{% if campo.minimo %} <span class="req" aria-hidden="true">*</span>{% endif %}</span>
+            <div class="tabla-caja">
+              <table class="tabla-captura">
+                <thead><tr><th class="num">#</th>{% for col in campo.columnas %}<th>{{ col.etiqueta }}{% if col.id in campo.obligatorias %} <span class="req" aria-hidden="true">*</span>{% endif %}</th>{% endfor %}</tr></thead>
+                <tbody>
+                {% for n in range(campo.filas) %}
+                  <tr><td class="num">{{ n + 1 }}</td>
+                  {% for col in campo.columnas %}
+                    {% set nombre = id ~ '-' ~ n ~ '-' ~ col.id %}
+                    <td>{% if col.tipo == 'opciones' %}
+                      <select name="{{ nombre }}" aria-label="{{ col.etiqueta }} {{ n + 1 }}"><option value="">—</option>
+                        {% for op in col.opciones %}<option value="{{ op }}" {% if vals.get(nombre) == op %}selected{% endif %}>{{ op }}</option>{% endfor %}</select>
+                    {% else %}<input type="text" name="{{ nombre }}" value="{{ vals.get(nombre, '') }}" maxlength="120" aria-label="{{ col.etiqueta }} {{ n + 1 }}">{% endif %}</td>
+                  {% endfor %}</tr>
+                {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% elif campo.tipo == 'casilla' %}
+            <label class="casilla"><input type="checkbox" name="{{ id }}" id="f-{{ id }}" {% if valor %}checked{% endif %}> {{ campo.etiqueta }}</label>
+          {% else %}
+            <label for="f-{{ id }}">{{ campo.etiqueta }}{% if campo.requerido %} <span class="req" aria-hidden="true">*</span>{% endif %}</label>
+            {% if campo.tipo == 'opciones' %}
+              <select name="{{ id }}" id="f-{{ id }}">
+                <option value="">Elija una opción</option>
+                {% for op in campo.opciones %}<option value="{{ op }}" {% if valor == op %}selected{% endif %}>{{ op }}</option>{% endfor %}
+              </select>
+            {% elif campo.tipo == 'texto_largo' %}
+              <textarea name="{{ id }}" id="f-{{ id }}" rows="3" maxlength="1500">{{ valor or '' }}</textarea>
+            {% elif campo.tipo == 'fecha' %}
+              <input type="date" name="{{ id }}" id="f-{{ id }}" value="{{ valor or '' }}">
+            {% elif campo.tipo == 'correo' %}
+              <input type="email" name="{{ id }}" id="f-{{ id }}" value="{{ valor or '' }}" maxlength="120" autocomplete="off">
+            {% elif campo.tipo == 'fecha_automatica' %}
+              <input id="f-{{ id }}" value="Se asigna al sellar" readonly class="solo-lectura">
+            {% elif campo.tipo == 'sesion_nombre' %}
+              <input id="f-{{ id }}" value="{{ usuario.nombre }}" readonly class="solo-lectura">
+            {% elif campo.tipo == 'sesion_correo' %}
+              <input id="f-{{ id }}" value="{{ usuario.correo or '' }}" readonly class="solo-lectura">
+            {% else %}
+              <input type="text" name="{{ id }}" id="f-{{ id }}" value="{{ valor or '' }}" maxlength="200">
+            {% endif %}
+            {% if campo.tipo in ('sesion_nombre', 'sesion_correo') %}<small class="pista">Tomado de su usuario institucional.</small>{% endif %}
+          {% endif %}
+          {% if errores.get(id) %}<small class="error-campo">{{ errores[id] }}</small>{% endif %}
+        </div>
+      {% endfor %}
+      </div>
+    </fieldset>
+    {% endfor %}
+
+    {% if defn.que_sigue %}
+    <details class="que-sigue">
+      <summary>{{ defn.que_sigue.titulo }}</summary>
+      <ul>{% for t, d in defn.que_sigue.puntos %}<li><strong>{{ t }}:</strong> {{ d }}</li>{% endfor %}</ul>
+    </details>
+    {% endif %}
+
+    {% for bloque in defn.textos or [] %}
+    <details class="que-sigue" open>
+      <summary>{{ bloque.titulo }}</summary>
+      {% for p in bloque.parrafos %}<p class="parrafo-bloque">{{ p }}</p>{% endfor %}
+    </details>
+    {% endfor %}
+
+    <fieldset class="seccion">
+      <legend>Ruta de sellos</legend>
+      <p class="seccion-nota">Las firmas autógrafas se sustituyen por sellos digitales. Usted da el primer sello al oprimir <strong>Guardar y sellar</strong>; en ese momento se asigna el folio. Los demás sellos se dan en este orden:</p>
+      <div class="tabla-caja">
+      <table class="ruta">
+        <thead><tr><th>#</th><th>Sello</th><th>Carácter</th><th>Quién lo da</th></tr></thead>
+        <tbody>
+        {% for v in defn.validaciones %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td><strong>{{ v.etiqueta }}</strong>{% if v.condicion_texto %}<div class="motivo">{{ v.condicion_texto|capitalize }}</div>{% endif %}</td>
+            <td>{{ v.caracter or '' }}</td>
+            <td>{% if loop.first %}Usted ({{ usuario.nombre }}){% elif v.correo_de %}La persona cuyo correo indique en el formulario{% else %}{{ quien(v, {}) }}{% endif %}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      </div>
+    </fieldset>
+
+    <div class="observaciones">
+      <label for="observaciones">Observaciones <span>(opcional)</span></label>
+      <textarea id="observaciones" name="observaciones" rows="2" maxlength="500">{{ observaciones }}</textarea>
+      <small>Solo usted las verá en Mis documentos sellados. No se imprimen en el documento.</small>
+    </div>
+
+    <div class="acciones-form">
+      {% if solicitud %}
+      <a href="{{ url_for('web.solicitud_previa', solicitud_id=solicitud.id) }}" class="boton-contorno-verde"
+         data-vista-previa="{{ url_for('web.solicitud_previa', solicitud_id=solicitud.id) }}" data-titulo="Vista previa (borrador guardado)" target="_blank" rel="noopener">Vista previa</a>
+      {% endif %}
+      <span class="separador"></span>
+      <button type="submit" name="accion" value="guardar" class="boton-contorno-verde">Guardar borrador</button>
+      <button type="submit" name="accion" value="sellar" class="boton-guinda"
+              data-confirmar="Al sellar se asigna el folio y la solicitud ya no podrá modificarse. ¿Desea continuar?">Guardar y sellar</button>
+    </div>
+  </form>
+
+  {% if solicitud %}
+  <form method="post" action="{{ url_for('web.solicitud_eliminar', solicitud_id=solicitud.id) }}" class="eliminar-borrador"
+        data-confirmar-envio="¿Eliminar este borrador? Esta acción no se puede deshacer.">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <button type="submit" class="boton-texto">Eliminar borrador</button>
+  </form>
+  {% endif %}
+</section>
+{% include "_visor.html" %}
+{% endblock %}

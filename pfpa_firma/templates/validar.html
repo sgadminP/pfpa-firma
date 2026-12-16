@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block titulo %}Validar solicitud · PFPA-FIRMA{% endblock %}
+{% block contenido %}
+<section class="tarjeta">
+  <h1>Validar solicitud</h1>
+  <ol class="pasos pasos-lista">
+    <li><b>1</b><span>Cargue el PDF de la solicitud tal como lo recibió, sin abrirlo y volverlo a guardar.</span></li>
+    <li><b>2</b><span>El sistema identifica la solicitud y la validación que le corresponde (designado de resguardo o DDT). Revise el documento.</span></li>
+    <li><b>3</b><span>Oprima <strong>Validar</strong>. Se agrega su hoja de SELLOS DIGITALES con el mismo folio. Descargue el PDF actualizado y envíelo a quien siga.</span></li>
+  </ol>
+  <form method="post" action="{{ url_for('web.validar') }}" enctype="multipart/form-data" class="carga" id="form-carga">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label for="documento" class="zona" id="zona">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg>
+      <strong>Arrastre aquí el PDF de la solicitud o haga clic para seleccionarlo</strong>
+      <span>PDF con folio y sellos digitales de PFPA-FIRMA</span>
+    </label>
+    <input type="file" id="documento" name="documento" accept="application/pdf,.pdf" required class="carga-input" data-max-mb="{{ cfg.TAMANO_MAXIMO_MB }}">
+    <div class="seleccion" id="seleccion" hidden>
+      <svg class="seleccion-icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+      <span class="seleccion-datos"><strong id="seleccion-nombre"></strong><small id="seleccion-tamano"></small></span>
+      <button type="button" class="boton-contorno-verde" id="btn-previsualizar">Previsualizar</button>
+      <button type="button" class="boton-texto" id="btn-quitar">Quitar</button>
+    </div>
+    <p class="carga-error" id="carga-error" role="alert" hidden></p>
+    <div class="carga-acciones">
+      <button type="submit" class="boton-guinda" id="btn-sellar" disabled>Continuar</button>
+    </div>
+  </form>
+</section>
+{% include "_visor.html" %}
+{% endblock %}

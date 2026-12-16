@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block titulo %}Mis documentos sellados · PFPA-FIRMA{% endblock %}
+{% block contenido %}
+<section class="tarjeta">
+  <div class="tarjeta-cabecera">
+    <h1>Mis documentos sellados</h1>
+    {% if total %}<span class="conteo">{{ desde }}–{{ hasta }} de {{ total }}</span>{% endif %}
+  </div>
+  {% if operaciones %}
+  <div class="tabla-caja">
+    <table>
+      <thead><tr><th>Fecha</th><th>Folio</th><th>Documento</th><th>Estado</th><th><span class="visual-oculto">Acciones</span></th></tr></thead>
+      <tbody>
+      {% for op in operaciones %}
+        <tr>
+          <td class="nowrap">{{ op.fecha|hora_local }}</td>
+          <td class="nowrap folio">{% if op.tipo == 'SOLICITUD' and op.folio %}<a href="{{ url_for('web.solicitud_detalle', solicitud_id=op.id) }}">{{ op.folio }}</a>{% else %}{{ op.folio or '—' }}{% endif %}</td>
+          <td class="archivo">{{ op.nombre }}
+            {% if op.tipo == 'SOLICITUD' %}<div class="tipo-doc">Capturada en línea{% if not op.propia %} · usted la validó{% endif %}</div>{% else %}<div class="tipo-doc">Constancia de la DDT</div>{% endif %}
+            {% if op.observaciones and op.propia %}<div class="observacion"><span>{{ 'Nota en el sello:' if op.tipo == 'PDF' else 'Observaciones:' }}</span> {{ op.observaciones }}</div>{% endif %}</td>
+          <td>
+            {% if op.tipo == 'SOLICITUD' %}
+              {% if op.estado == 'BORRADOR' %}<span class="estado borrador">Borrador</span>
+              {% elif op.estado == 'COMPLETA' %}<span class="estado completa">Completa</span>
+              {% else %}<span class="estado en_validacion">En validación {{ op.sellos }} de {{ op.requeridos }}</span>{% endif %}
+            {% else %}
+              <span class="estado {{ op.estado|lower }}">{{ op.estado|capitalize }}</span>
+              {% if op.motivo and op.estado in ('RECHAZADA', 'FALLIDA') %}<div class="motivo">{{ op.motivo }}</div>{% endif %}
+            {% endif %}</td>
+          <td class="acciones">
+          {% if op.tipo == 'SOLICITUD' %}
+            {% if op.estado == 'BORRADOR' %}
+              <a href="{{ url_for('web.solicitud_editar', solicitud_id=op.id) }}" class="boton-contorno-verde chico">Continuar</a>
+            {% else %}
+              <a href="{{ url_for('web.solicitud_ver', solicitud_id=op.id) }}" class="icono-accion" data-vista-previa="{{ url_for('web.solicitud_ver', solicitud_id=op.id) }}" data-titulo="{{ op.folio }}" target="_blank" rel="noopener" aria-label="Ver {{ op.folio }}" title="Ver">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></a>
+              <a href="{{ url_for('web.solicitud_descargar', solicitud_id=op.id) }}" class="icono-accion" aria-label="Descargar {{ op.folio }}" title="Descargar">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></a>
+            {% endif %}
+          {% elif op.estado in ('PROCESADA', 'ENTREGADA') %}
+            <a href="{{ url_for('web.ver', operacion_id=op.id) }}" class="icono-accion" data-vista-previa="{{ url_for('web.ver', operacion_id=op.id) }}" data-titulo="{{ op.folio }}" target="_blank" rel="noopener" aria-label="Ver {{ op.folio }}" title="Ver">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></a>
+            <a href="{{ url_for('web.descargar', operacion_id=op.id) }}" class="icono-accion" aria-label="Descargar {{ op.folio }}" title="Descargar">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></a>
+          {% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if paginas > 1 %}
+  <nav class="paginador" aria-label="Paginación de mis documentos">
+    {% if pagina > 1 %}<a href="{{ url_for('web.documentos', pagina=pagina - 1) }}" aria-label="Página anterior">‹ Anterior</a>{% else %}<span class="inactivo">‹ Anterior</span>{% endif %}
+    {% for n in numeros %}
+      {% if n is none %}<span class="salto">…</span>
+      {% elif n == pagina %}<span class="actual" aria-current="page">{{ n }}</span>
+      {% else %}<a href="{{ url_for('web.documentos', pagina=n) }}">{{ n }}</a>{% endif %}
+    {% endfor %}
+    {% if pagina < paginas %}<a href="{{ url_for('web.documentos', pagina=pagina + 1) }}" aria-label="Página siguiente">Siguiente ›</a>{% else %}<span class="inactivo">Siguiente ›</span>{% endif %}
+  </nav>
+  {% endif %}
+  {% else %}
+  <p class="ayuda">Aún no tiene documentos. <a href="{{ url_for('web.formatos') }}">Llene su primera solicitud</a>.</p>
+  {% endif %}
+</section>
+{% include "_visor.html" %}
+{% endblock %}
